@@ -16,13 +16,42 @@ Else
  
 Program:
 
-//type your code here
+#include <stdio.h>
+
+struct eligible {
+    int age;
+    char n[50];
+};
+
+int main() {
+    struct eligible e[10];
+
+    printf("Enter name: ");
+    scanf("%s", e[0].n);
+
+    printf("Enter age: ");
+    scanf("%d", &e[0].age);
+
+    if (e[0].age <= 6)
+        printf("Vaccine Eligibility: No\n");
+    else
+        printf("Vaccine Eligibility: Yes\n");
+
+    printf("Name: %s\n", e[0].n);
+    printf("Age: %d\n", e[0].age);
+
+    return 0;
+}
 
 
 Output:
-
-//paste your output here
-
+```
+Enter name: Rahul
+Enter age: 18
+Vaccine Eligibility: Yes
+Name: Rahul
+Age: 18
+```
 
 Result:
 Thus, the program is verified successfully. 
@@ -44,16 +73,41 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
 
+struct numbers {
+    int a, b;
+};
+
+struct numbers add(struct numbers n) {
+    struct numbers result;
+    result.a = n.a + n.b;
+    return result;
+}
+
+int main() {
+    struct numbers n, sum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &n.a, &n.b);
+
+    sum = add(n);
+
+    printf("Sum = %d", sum.a);
+
+    return 0;
+}
+```
 
 
 
 Output:
 
-
-//paste your output here
-
+```
+Enter two numbers: 10 20
+Sum = 30
+```
 
 
 
@@ -85,16 +139,43 @@ Use scanf to input the file name into the name array.
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int main() {
+    FILE *p;
+    char name[50];
+
+    printf("Enter file name: ");
+    scanf("%s", name);
+
+    p = fopen(name, "w");
+
+    if (p == NULL) {
+        printf("File creation failed");
+        return 1;
+    }
+
+    printf("File opened successfully\n");
+
+    fclose(p);
+
+    printf("File closed successfully");
+
+    return 0;
+}
+```
 
 
 
 
 Output:
 
-
-//paste your output here
+```
+Enter file name: student.txt
+File opened successfully
+File closed successfully
+```
 
 
 
@@ -132,16 +213,57 @@ Use scanf to input the file name into the name array and the number of strings i
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int main() {
+    FILE *p;
+    char name[50], text[100];
+    int num, i;
+
+    printf("Enter file name: ");
+    scanf("%s", name);
+
+    printf("Enter number of strings: ");
+    scanf("%d", &num);
+
+    p = fopen(name, "w");
+
+    if (p == NULL) {
+        printf("File creation failed");
+        return 1;
+    }
+
+    printf("File opened successfully\n");
+
+    for (i = 0; i < num; i++) {
+        printf("Enter string %d: ", i + 1);
+        scanf(" %[^\n]", text);
+        fputs(text, p);
+        fputs("\n", p);
+    }
+
+    fclose(p);
+
+    printf("Data added successfully");
+
+    return 0;
+}
+```
 
 
 
 
 Output:
 
-
-//paste your output here
+```
+Enter file name: data.txt
+Enter number of strings: 2
+File opened successfully
+Enter string 1: Hello World
+Enter string 2: Welcome to C
+Data added successfully
+```
 
 
 
@@ -187,7 +309,49 @@ Algorithm:
 
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#include <stdlib.h>
+
+struct subject {
+    char name[50];
+    int marks;
+};
+
+int main() {
+    struct subject *s;
+    int n, i;
+
+    printf("Enter number of subjects: ");
+    scanf("%d", &n);
+
+    s = (struct subject *)malloc(n * sizeof(struct subject));
+
+    if (s == NULL) {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    for (i = 0; i < n; i++) {
+        printf("Enter subject name: ");
+        scanf("%s", s[i].name);
+
+        printf("Enter marks: ");
+        scanf("%d", &s[i].marks);
+    }
+
+    printf("\nStudent Subject Details:\n");
+
+    for (i = 0; i < n; i++) {
+        printf("Subject: %s\n", s[i].name);
+        printf("Marks: %d\n", s[i].marks);
+    }
+
+    free(s);
+
+    return 0;
+}
+```
 
 
 
@@ -195,8 +359,23 @@ Program:
 Output:
 
 
-//paste your output here
+```
+Enter number of subjects: 3
+Enter subject name: Maths
+Enter marks: 95
+Enter subject name: Physics
+Enter marks: 90
+Enter subject name: Chemistry
+Enter marks: 98
 
+Student Subject Details:
+Subject: Maths
+Marks: 95
+Subject: Physics
+Marks: 90
+Subject: Chemistry
+Marks: 98
+```
 
 
 
